@@ -47,8 +47,8 @@ bash scripts/check.sh --run              # 再真机跑 8 秒，看 provider/策
                    🛑 广告拦截（默认 REJECT，可切成 DIRECT 一键关掉）
 ```
 
-**策略组共 51 个**，其中 33 个通过 `use:` 直接引用四家 provider（所以地区组和服务组拿到的是
-**合并后的全部节点**，而不是只认一家）。规则集来自
+**策略组共 78 个**（51 个原有组 + 27 个 `<服务> 自动` 子组），其中 33 个通过 `use:` 直接引用四家
+provider（所以地区组和服务组拿到的是**合并后的全部节点**，而不是只认一家）。规则集来自
 [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)，
 GeoData 走 [Loyalsoldier/v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat)（jsDelivr CDN）。
 
@@ -140,9 +140,9 @@ bash scripts/check.sh --run    # 真机: 看 provider 拉到了多少节点、�
 现在 provider `filter` 和地区组 `exclude-filter` 都补了 `：|客户端|升级|域名|兼容|图标|尽快|暂时`，
 实测香港组这类节点 5 → 0，每轮少测 5 个。
 
-局限（别指望它超出能力）：URLTest 测的是**到一个 gstatic 探测点的延迟**，
-不等于带宽、不等于流媒体/AI 能不能解锁。所以 Netflix/ChatGPT 这些组建议**手动选**已知解锁的地区节点，
-别交给 `自动选择`（它只看延迟，可能挑到一个延迟最低但解不了锁的机房）。
+局限（别指望它超出能力）：**通用组**（`自动选择`/地区组）测的是**到一个 gstatic 探测点的延迟**，
+不等于带宽、不等于流媒体/AI 能不能解锁。**服务组**已经各自换成该服务的真实目标测速（见第五节），
+但「延迟最低」仍然 != 「能解锁」——Netflix/ChatGPT 这种还解不了锁的话就在服务组里手动切到已知解锁的地区节点。
 
 ### 广告拦截（已加，实测有效）
 新增 `🛑 广告拦截` 组（`select`，默认 `REJECT`，切成 `DIRECT` 即一键关闭）+ 规则
@@ -167,7 +167,52 @@ bash scripts/check.sh --run    # 真机: 看 provider 拉到了多少节点、�
 - ⚠️ 广告表难免有误杀（某些 App 的统计/推送域名会被拦）。真遇到 App 异常，
   把 `🛑 广告拦截` 切成 `DIRECT` 验证一下是不是它干的；确认误杀就把该域名加 `- DOMAIN-SUFFIX,xxx,🎯 全球直连`（放在广告规则之前）
 
-## 五、常见问题
+## 五、按服务测速 + 每日 Top10（rebalance.py）
+
+每个服务组旁边多了一个 `<服务> 自动` 的 `url-test` 子组（共 27 个），排在原服务组候选列表第一位、
+默认选中。它做三件事：
+
+- **用该服务自己的目标测速**，而不是所有组共用 gstatic：
+  💬 即时通讯 → `telegram.org`、📹 YouTube → `youtube.com/generate_204`、🤖 ChatGPT → `chatgpt.com`、
+  🚀 GitHub → `github.com`、🎥 Netflix → `netflix.com`、🎥 DisneyPlus → `disneyplus.com`、🎻 Spotify → `open.spotify.com`…
+  （完整对照在 `config.yaml` 里每个 ` 自动` 组的 `url:`）
+- **按延迟自动选**：url-test 每 300s 用目标 URL 测一遍，取延迟最低的节点；
+- **只留最快的 10 个**：靠 `scripts/rebalance.py` 把每组 `filter:` 写成「该组 target 测速的 top10 节点名」，
+  然后热重载。
+
+服务组本身仍是 `select`：默认就是 `<服务> 自动`，想手动切机场/地区/自动选择随时可以切。
+
+### 每天重组一次（Top10）
+
+```bash
+# 先看（不改文件、不重载）
+python3 scripts/rebalance.py --dry-run
+# 实测一遍 → 每组写 top10 filter → 热重载
+python3 scripts/rebalance.py
+# 只跑某个组 / 指定 controller
+python3 scripts/rebalance.py --only YouTube --api http://127.0.0.1:9090 --secret <secret>
+```
+
+测速走的是 mihomo 的 `GET /group/<候选池组>/delay?url=<目标>`（内核自己并发测，~5s 测完一组），
+候选池默认 `♻️ 自动选择`（永远含全部节点），**不是**被 filter 缩到 10 个之后的服务组自己——
+所以第二天仍是在全部节点里重选，不会越选越少。
+写回并 `PUT /configs?force=true` 热重载。
+
+crontab 每天跑一次（比如 04:00）：
+
+```
+0 4 * * * cd /path/to/mihomo-config && python3 scripts/rebalance.py >> rebalance.log 2>&1
+```
+
+注意：
+
+- controller 要开着；`--secret` 或用环境变量 `MIHOMO_SECRET`；
+- 配置文件必须在 mihomo 的 home 目录内（或 `SAFE_PATHS` 里）才能被 `PUT /configs` 热重载，
+  否则 mihomo 会回 400 `path is not subpath of home directory`（把 `--config` 指到 home 下的那份即可）；
+- `--config` 默认 `dist/config.yaml`（render.py 的输出），直接改 `config.yaml` 的就指到实际那份；
+- 没有任何一个组能测出节点时会保持原 filter 不动，不会把组清空。
+
+## 六、常见问题
 
 **首启规则集报 `initial rule provider ... error` / `EOF`**
 规则集和 GeoData 要联网拉取，而拉取请求会**按规则走代理**。如果此刻还没有可用节点，
@@ -191,7 +236,7 @@ mihomo 的 provider 是**按 provider 隔离**的，同名不会互相覆盖；�
 配置里 YouTube/Netflix/Disney+/HBO/ChatGPT 等各有独立分组，选一个解锁该服务的地区节点即可
 （一般新加坡/日本/美国原生 IP）。`♻️ 自动选择` 只看延迟，**不判断解锁能力**。
 
-## 六、把它变成一条订阅链接（可选，多设备自动更新）
+## 七、把它变成一条订阅链接（可选，多设备自动更新）
 
 想让手机/电视盒子都只填一个 URL、以后自动更新，把渲染出的 `dist/config.yaml` 放到任何能 HTTP 取到的地方即可：
 
@@ -203,13 +248,13 @@ mihomo 的 provider 是**按 provider 隔离**的，同名不会互相覆盖；�
 
 > 公开仓库里的 `config.yaml` 永远只有占位符；凭证要么在你本地，要么在你自己的私有托管里。
 
-## 七、安全
+## 八、安全
 
 - 仓库里**没有任何真实订阅链接**。`airports.yaml`、`dist/`、`bin/`、`proxy_provider/` 都在 `.gitignore`
 - 订阅链接 = 账号凭证，泄露等于把流量送人；要分享配置请只分享 `config.yaml` 模板
 - `external-controller: 0.0.0.0:9090` 是无鉴权的控制接口，建议改为 `127.0.0.1:9090` 并配 `secret`
 
-## 八、致谢
+## 九、致谢
 
 规则与模板结构参考并受益于这些项目：
 

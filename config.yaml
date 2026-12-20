@@ -9,10 +9,10 @@
 # 注意: 本文件不含真实订阅凭证(公开仓库不落凭证)
 # ============================================================
 port: 7890
-socks-port: 7891
-mixed-port: 7893
-redir-port: 7892
-tproxy-port: 7895
+socks-port: 0
+mixed-port: 0
+redir-port: 0
+tproxy-port: 0
 allow-lan: true
 bind-address: '*'
 mode: rule
@@ -164,7 +164,7 @@ sniffer:
   force-dns-mapping: true
 dns:
   enable: true
-  listen: 0.0.0.0:7874
+  listen: 127.0.0.1:7874
   ipv6: true
   default-nameserver:
   - 114.114.114.114
@@ -211,7 +211,7 @@ proxy-groups:
 - &UrlTest                          # 测速参数锚点: 改这一处, 所有 <<: *UrlTest 的组全生效
   name: ♻️ 自动选择
   type: url-test
-  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时)).*$
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
   url: http://www.gstatic.com/generate_204
   interval: 150                      # 5分钟->2.5分钟, 更快发现节点失效
   use:
@@ -237,6 +237,7 @@ proxy-groups:
   lazy: true
   timeout: 2000
   max-failed-times: 3
+  filter: ^(?!.*(使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
   use:
   - 鸡场
   - 快喵喵
@@ -251,6 +252,7 @@ proxy-groups:
   lazy: true
   timeout: 2000
   max-failed-times: 3
+  filter: ^(?!.*(使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
   use:
   - 鸡场
   - 快喵喵
@@ -279,6 +281,7 @@ proxy-groups:
 - name: 💬 即时通讯
   type: select
   proxies:
+  - 💬 即时通讯 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -303,6 +306,7 @@ proxy-groups:
 - name: 🌐 社交媒体
   type: select
   proxies:
+  - 🌐 社交媒体 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -328,6 +332,7 @@ proxy-groups:
 - name: 🚀 GitHub
   type: select
   proxies:
+  - 🚀 GitHub 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -352,6 +357,7 @@ proxy-groups:
 - name: 🤖 ChatGPT
   type: select
   proxies:
+  - 🤖 ChatGPT 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -377,6 +383,7 @@ proxy-groups:
 - name: 🤖 Copilot
   type: select
   proxies:
+  - 🤖 Copilot 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -402,6 +409,7 @@ proxy-groups:
 - name: 🤖 AI服务
   type: select
   proxies:
+  - 🤖 AI服务 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -427,6 +435,7 @@ proxy-groups:
 - name: 🎶 TikTok
   type: select
   proxies:
+  - 🎶 TikTok 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -452,6 +461,7 @@ proxy-groups:
 - name: 📹 YouTube
   type: select
   proxies:
+  - 📹 YouTube 自动
   - ♻️ 自动选择
   - 🇸🇬 新加坡节点
   - 🇭🇰 香港节点
@@ -477,6 +487,7 @@ proxy-groups:
 - name: 🎥 Netflix
   type: select
   proxies:
+  - 🎥 Netflix 自动
   - ♻️ 自动选择
   - 🇸🇬 新加坡节点
   - 🇭🇰 香港节点
@@ -502,6 +513,7 @@ proxy-groups:
 - name: 🎥 DisneyPlus
   type: select
   proxies:
+  - 🎥 DisneyPlus 自动
   - ♻️ 自动选择
   - 🇸🇬 新加坡节点
   - 🇭🇰 香港节点
@@ -527,6 +539,7 @@ proxy-groups:
 - name: 🎥 HBO
   type: select
   proxies:
+  - 🎥 HBO 自动
   - ♻️ 自动选择
   - 🇸🇬 新加坡节点
   - 🇭🇰 香港节点
@@ -552,6 +565,7 @@ proxy-groups:
 - name: 🎥 PrimeVideo
   type: select
   proxies:
+  - 🎥 PrimeVideo 自动
   - ♻️ 自动选择
   - 🇸🇬 新加坡节点
   - 🇭🇰 香港节点
@@ -577,6 +591,7 @@ proxy-groups:
 - name: 🎥 AppleTV+
   type: select
   proxies:
+  - 🎥 AppleTV+ 自动
   - ♻️ 自动选择
   - 🇸🇬 新加坡节点
   - 🇭🇰 香港节点
@@ -602,6 +617,7 @@ proxy-groups:
 - name: 🎥 Emby
   type: select
   proxies:
+  - 🎥 Emby 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -627,6 +643,7 @@ proxy-groups:
 - name: 🎻 Spotify
   type: select
   proxies:
+  - 🎻 Spotify 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -652,6 +669,7 @@ proxy-groups:
 - name: 📺 Bahamut
   type: select
   proxies:
+  - 📺 Bahamut 自动
   - 🇼🇸 台湾节点
   - 🚀 手动选择
   - ♻️ 自动选择
@@ -664,6 +682,7 @@ proxy-groups:
 - name: 🌎 国外媒体
   type: select
   proxies:
+  - 🌎 国外媒体 自动
   - ♻️ 自动选择
   - 🇸🇬 新加坡节点
   - 🇭🇰 香港节点
@@ -689,6 +708,7 @@ proxy-groups:
 - name: 🛒 国外电商
   type: select
   proxies:
+  - 🛒 国外电商 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -714,6 +734,7 @@ proxy-groups:
 - name: 📢 谷歌FCM
   type: select
   proxies:
+  - 📢 谷歌FCM 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -738,6 +759,7 @@ proxy-groups:
 - name: 🇬 谷歌服务
   type: select
   proxies:
+  - 🇬 谷歌服务 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -762,6 +784,7 @@ proxy-groups:
 - name: 🍎 苹果服务
   type: select
   proxies:
+  - 🍎 苹果服务 自动
   - 🎯 全球直连
   - ♻️ 自动选择
   - 🇭🇰 香港节点
@@ -781,6 +804,7 @@ proxy-groups:
 - name: Ⓜ️ 微软服务
   type: select
   proxies:
+  - Ⓜ️ 微软服务 自动
   - 🎯 全球直连
   - ♻️ 自动选择
   - 🇭🇰 香港节点
@@ -800,6 +824,7 @@ proxy-groups:
 - name: 🎮 游戏平台
   type: select
   proxies:
+  - 🎮 游戏平台 自动
   - 🎯 全球直连
   - ♻️ 自动选择
   - 🇭🇰 香港节点
@@ -824,6 +849,7 @@ proxy-groups:
 - name: 🎮 Steam
   type: select
   proxies:
+  - 🎮 Steam 自动
   - ♻️ 自动选择
   - 🎯 全球直连
   - 🇭🇰 香港节点
@@ -849,6 +875,7 @@ proxy-groups:
 - name: 🚀 测速工具
   type: select
   proxies:
+  - 🚀 测速工具 自动
   - ♻️ 自动选择
   - 🎯 全球直连
   - 🇭🇰 香港节点
@@ -874,6 +901,7 @@ proxy-groups:
 - name: 🐟 漏网之鱼
   type: select
   proxies:
+  - 🐟 漏网之鱼 自动
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
@@ -899,6 +927,7 @@ proxy-groups:
 - name: 🔀 非标端口
   type: select
   proxies:
+  - 🔀 非标端口 自动
   - 🐟 遵循规则
   - 🎯 全球直连
 - name: 🇭🇰 香港节点
@@ -1028,7 +1057,392 @@ proxy-groups:
   url: http://www.gstatic.com/generate_204
   proxies:
   - 🐟 漏网之鱼
+
+# --- 服务组自动测速子组: 每组用自己的真实目标测速 (scripts/rebalance.py 每日取 Top10) ---
+- name: 💬 即时通讯 自动
+  type: url-test
+  url: https://telegram.org/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🌐 社交媒体 自动
+  type: url-test
+  url: https://x.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🚀 GitHub 自动
+  type: url-test
+  url: https://github.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🤖 ChatGPT 自动
+  type: url-test
+  url: https://chatgpt.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🤖 Copilot 自动
+  type: url-test
+  url: https://copilot.microsoft.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🤖 AI服务 自动
+  type: url-test
+  url: https://api.openai.com/v1/models
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🎶 TikTok 自动
+  type: url-test
+  url: https://www.tiktok.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 📹 YouTube 自动
+  type: url-test
+  url: https://www.youtube.com/generate_204
+  expected-status: 204
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🎥 Netflix 自动
+  type: url-test
+  url: https://www.netflix.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🎥 DisneyPlus 自动
+  type: url-test
+  url: https://www.disneyplus.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🎥 HBO 自动
+  type: url-test
+  url: https://www.max.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🎥 PrimeVideo 自动
+  type: url-test
+  url: https://www.primevideo.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🎥 AppleTV+ 自动
+  type: url-test
+  url: https://tv.apple.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🎥 Emby 自动
+  type: url-test
+  url: https://emby.media/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🎻 Spotify 自动
+  type: url-test
+  url: https://open.spotify.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 📺 Bahamut 自动
+  type: url-test
+  url: https://ani.gamer.com.tw/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🌎 国外媒体 自动
+  type: url-test
+  url: https://www.bbc.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🛒 国外电商 自动
+  type: url-test
+  url: https://www.amazon.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 📢 谷歌FCM 自动
+  type: url-test
+  url: https://mtalk.google.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🇬 谷歌服务 自动
+  type: url-test
+  url: https://www.google.com/generate_204
+  expected-status: 204
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🍎 苹果服务 自动
+  type: url-test
+  url: https://www.apple.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: Ⓜ️ 微软服务 自动
+  type: url-test
+  url: https://www.microsoft.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🎮 游戏平台 自动
+  type: url-test
+  url: https://www.epicgames.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🎮 Steam 自动
+  type: url-test
+  url: https://store.steampowered.com/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🚀 测速工具 自动
+  type: url-test
+  url: https://www.speedtest.net/
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🐟 漏网之鱼 自动
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  expected-status: 204
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
+- name: 🔀 非标端口 自动
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  expected-status: 204
+  interval: 300
+  timeout: 3000
+  tolerance: 50
+  lazy: true
+  max-failed-times: 3
+  filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB|Expire|：|客户端|升级|域名|兼容|图标|尽快|暂时|使命召唤|王者荣耀|和平精英|PUBG|无畏契约|专线|游戏|codm|吃鸡|王者)).*$
+  use:
+  - 鸡场
+  - 快喵喵
+  - 早安云
+  - 饿饭CC云
 rules:
+- IP-CIDR,64.83.41.32/32,♻️ 自动选择
 - DOMAIN-SUFFIX,520533.xyz,🎯 全球直连
 - GEOSITE,private,🎯 全球直连
 - GEOIP,private,🎯 全球直连,no-resolve
