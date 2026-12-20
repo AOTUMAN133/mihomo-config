@@ -3,23 +3,22 @@
 写回该组的 filter 正则, 再热重载 mihomo。
 
 流程:
-  1. 所有测速都走 mihomo 的 /group/<候选池组>/delay?url=<目标> 接口(它自己并发测),
+  1. 所有测速都走 mihomo 的 /group/<候选池组>/delay?url=<目标> 接口(内核自己并发测),
      候选池组默认用「♻️ 自动选择」(含全部 provider 节点, 不带 Top10 过滤);
   2. 对每个以 " 自动" 结尾的 url-test 组: 用它自己的 url 测一遍 -> 按延迟升序取前 N;
-  3. 把这 N 个节点名写成该组的 filter (^(?:n1|n2|...)$) 并写回配置文件;
+  3. 把这 N 个节点名写成该组的 filter (^(?:n1|n2|...)$) 并写回配置文件(原地写, 保留属主/权限);
   4. PUT /configs?force=true 热重载。
 
-因为候选池是「自动选择」组而不是该组自己, 所以即使昨天已经把 filter 缩到 10 个,
+因为候选池是「自动选择」组而不是该组自己, 所以昨天已经把 filter 缩到 10 个,
 今天仍然能在全部节点里重选 (不会越缩越小)。
 
 用法:
-  python3 scripts/rebalance.py                       # dist/config.yaml + http://127.0.0.1:9090
-  python3 scripts/rebalance.py --config dist/config.yaml --api http://127.0.0.1:9090 --secret xxx --top 10
-  python3 scripts/rebalance.py --dry-run             # 只打印, 不改文件不重载
+  python3 scripts/rebalance.py --config /path/config.yaml [--api http://127.0.0.1:9090] [--secret xxx]
+  python3 scripts/rebalance.py --dry-run
   python3 scripts/rebalance.py --only YouTube --dry-run
-  crontab 每天一次:  0 4 * * * cd /path/mihomo-config && python3 scripts/rebalance.py >> rebalance.log 2>&1
+  --secret 不传时自动读 config.yaml 顶层的 secret 字段。
 
-依赖: pyyaml (和 render.py 同款)
+依赖: pyyaml
 """
 import argparse
 import json
@@ -30,11 +29,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-
-try:
-    import yaml
-except ImportError:
-    sys.exit("需要 pyyaml:  pip install pyyaml")
+import yaml
 
 DEFAULT_API = "http://127.0.0.1:9090"
 DEFAULT_POOL = "♻️ 自动选择"
@@ -49,7 +44,6 @@ def _open(url, data=None, method="GET", secret="", timeout=60):
         headers["Content-Type"] = "application/json"
     body = json.dumps(data).encode() if data is not None else None
     req = urllib.request.Request(url, data=body, headers=headers, method=method)
-    # 不走环境代理(很多机器上 http_proxy 指到别处, 会把 127.0.0.1 的 API 请求也带偏)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     return opener.open(req, timeout=timeout)
 
@@ -66,7 +60,6 @@ def api(api_base, path, data=None, method="GET", secret="", timeout=60):
 
 
 def pick_pool(api_base, secret, pool_name):
-    """候选池组: 优先用指定的「♻️ 自动选择」, 否则取 all 最多的 url-test 组"""
     st, d = api(api_base, "/proxies", secret=secret)
     if st != 200 or not d:
         raise SystemExit("取不到 /proxies (controller 地址/secret 对吗? mihomo 在跑吗?)")
@@ -81,12 +74,11 @@ def pick_pool(api_base, secret, pool_name):
             if best is None or n > best[1]:
                 best = (nm, n)
     if not best:
-        raise SystemExit("找不到可用的候选池 url-test 组 (检查配置里有没有 ♻️ 自动选择)")
+        raise SystemExit("找不到可用的候选池 url-test 组")
     return best
 
 
 def group_delay(api_base, secret, group, url, timeout=DEFAULT_TIMEOUT):
-    """让 mihomo 用它内部并发, 把这个组的所有成员按 url 测一遍 -> {node: delay}"""
     q = urllib.parse.urlencode({"url": url, "timeout": timeout})
     p = "/group/" + urllib.parse.quote(group, safe="") + "/delay?" + q
     st, d = api(api_base, p, secret=secret, timeout=timeout / 1000 + 30)
@@ -95,11 +87,34 @@ def group_delay(api_base, secret, group, url, timeout=DEFAULT_TIMEOUT):
     return d
 
 
+def _name_from_line(line):
+    """从 '  - name: "..."' / '- name: ...' 里取 name 值(yaml 解析, 支持引号/转义/注释)"""
+    m = re.match(r"^\s*-\s+name:\s*(.+?)\s*$", line)
+    if not m:
+        return None
+    try:
+        return yaml.safe_load("k: " + m.group(1))["k"]
+    except Exception:
+        return None
+
+
 def find_block(lines, name):
+    """返回 (start, end) 一个 proxy-group 块的行区间 (支持任意缩进/带引号 name)"""
+    n = len(lines)
     for i, l in enumerate(lines):
-        if l.rstrip("\n") == "- name: " + name:
+        if _name_from_line(l.strip()) == name and l.lstrip().startswith("- name:" if False else "- "):
+            ind = len(l) - len(l.lstrip(" "))
             e = i + 1
-            while e < len(lines) and not lines[e].startswith("- ") and not lines[e].startswith("rules:"):
+            while e < n:
+                ln = lines[e]
+                if not ln.strip():
+                    e += 1
+                    continue
+                li = len(ln) - len(ln.lstrip(" "))
+                if li <= ind and ln.lstrip()[:1] != "-":
+                    break
+                if li <= ind and ln.lstrip().startswith("- "):
+                    break
                 e += 1
             return i, e
     return None
@@ -111,24 +126,33 @@ def set_filter(lines, name, regex):
         return False
     s, e = blk
     val = json.dumps(regex, ensure_ascii=False)
+    # 找字段缩进 (type: 那一行的缩进)
+    f_ind = None
+    for i in range(s + 1, e):
+        if lines[i].strip().startswith("type:"):
+            f_ind = len(lines[i]) - len(lines[i].lstrip(" "))
+            break
+    if f_ind is None:
+        f_ind = (len(lines[s]) - len(lines[s].lstrip(" "))) + 2
+    pad = " " * f_ind
     for i in range(s, e):
         if lines[i].strip().startswith("filter:"):
-            lines[i] = "  filter: " + val + "\n"
+            lines[i] = pad + "filter: " + val + "\n"
             return True
     for i in range(s, e):
-        if lines[i].strip() == "use:" or lines[i].strip() == "proxies:":
-            lines.insert(i, "  filter: " + val + "\n")
+        if lines[i].strip() in ("use:", "proxies:"):
+            lines.insert(i, pad + "filter: " + val + "\n")
             return True
-    lines.insert(e, "  filter: " + val + "\n")
+    lines.insert(e, pad + "filter: " + val + "\n")
     return True
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="dist/config.yaml", help="要重组的配置文件(默认 dist/config.yaml)")
+    ap.add_argument("--config", default="dist/config.yaml", help="要重组的配置文件")
     ap.add_argument("--api", default=os.environ.get("MIHOMO_API", DEFAULT_API))
     ap.add_argument("--secret", default=os.environ.get("MIHOMO_SECRET", ""))
-    ap.add_argument("--pool", default=DEFAULT_POOL, help="候选池组名(默认 ♻️ 自动选择)")
+    ap.add_argument("--pool", default=DEFAULT_POOL)
     ap.add_argument("--top", type=int, default=10)
     ap.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT)
     ap.add_argument("--dry-run", action="store_true")
@@ -147,7 +171,7 @@ def main():
     if a.only:
         groups = [g for g in groups if a.only in str(g.get("name", ""))]
     if not groups:
-        sys.exit("没找到以 ' 自动' 结尾的 url-test 组 (先重跑 render.py)")
+        sys.exit("没找到以 ' 自动' 结尾的 url-test 组")
 
     pool, pool_size = pick_pool(a.api, a.secret, a.pool)
     print(f"[rebalance] 候选池: {pool} ({pool_size} 节点), 待重组组: {len(groups)}, api={a.api}", flush=True)
@@ -175,15 +199,17 @@ def main():
         print(f"[rebalance] {name}: {len(d)} 可测 -> top{len(top)}, 最快 {deltas[0][0]}ms, 用时 {time.time()-t1:.1f}s", flush=True)
         if not a.dry_run:
             regex = "^(?:" + "|".join(re.escape(n) for n in top) + ")$"
-            set_filter(lines, name, regex)
+            if not set_filter(lines, name, regex):
+                print(f"[rebalance] !! 在配置文件里找不到组块: {name}")
+                failed.append(name)
 
     if not a.dry_run and summary:
         new_text = "".join(lines)
         yaml.safe_load(new_text)  # 语法自检
-        tmp = cfg_path + ".rebalance.tmp"
-        open(tmp, "w", encoding="utf-8").write(new_text)
-        os.replace(tmp, cfg_path)
-        st, err = api(a.api, "/configs?force=true", data={"path": cfg_path}, method="PUT", secret=a.secret, timeout=120)
+        # 原地写(同一 inode): 保留原属主/权限
+        with open(cfg_path, "w", encoding="utf-8") as f:
+            f.write(new_text)
+        st, _ = api(a.api, "/configs?force=true", data={"path": cfg_path}, method="PUT", secret=a.secret, timeout=120)
         print(f"[rebalance] 已写回 {cfg_path} 并热重载 (HTTP {st})", flush=True)
 
     if a.dry_run:
