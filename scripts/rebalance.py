@@ -140,6 +140,8 @@ def main():
         sys.exit("找不到配置: " + cfg_path)
     text = open(cfg_path, encoding="utf-8").read()
     cfg = yaml.safe_load(text)
+    if not a.secret:
+        a.secret = str(cfg.get("secret") or "")
     groups = [g for g in (cfg.get("proxy-groups") or []) if g.get("type") == "url-test"
               and str(g.get("name", "")).endswith(" 自动")]
     if a.only:
