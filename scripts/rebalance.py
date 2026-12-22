@@ -32,7 +32,7 @@ import urllib.request
 import yaml
 
 DEFAULT_API = "http://127.0.0.1:9090"
-DEFAULT_POOL = "♻️ 自动选择"
+DEFAULT_POOL = "🚀 手动选择"
 DEFAULT_TIMEOUT = 5000
 
 
@@ -60,22 +60,32 @@ def api(api_base, path, data=None, method="GET", secret="", timeout=60):
 
 
 def pick_pool(api_base, secret, pool_name):
+    """测速池必须是 Selector 组: 只有 Selector 走 GroupBase.URLTest 才会用我们传的 url。
+    URLTest 组的 /group/{name}/delay?url= 会被 mihomo 忽略(固定用组自己的 url)。"""
     st, d = api(api_base, "/proxies", secret=secret)
     if st != 200 or not d:
         raise SystemExit("取不到 /proxies (controller 地址/secret 对吗? mihomo 在跑吗?)")
     proxies = d.get("proxies") or {}
     g = proxies.get(pool_name)
-    if g and g.get("all"):
+    if g and g.get("type") == "Selector" and g.get("all"):
         return pool_name, len(g["all"])
     best = None
     for nm, p in proxies.items():
-        if p.get("type") == "URLTest" and not nm.endswith(" 自动"):
+        if p.get("type") == "Selector":
             n = len(p.get("all") or [])
             if best is None or n > best[1]:
                 best = (nm, n)
     if not best:
-        raise SystemExit("找不到可用的候选池 url-test 组")
+        raise SystemExit("找不到 Selector 类型的候选池组 (需要 select 组才能按 url 真测速)")
     return best
+
+
+def group_names(api_base, secret):
+    """所有不是真实节点的名字(策略组 + 内置) — 从 group delay 结果里剔除"""
+    st, d = api(api_base, "/proxies", secret=secret)
+    if st != 200 or not d:
+        return set()
+    return set((d.get("proxies") or {}).keys())
 
 
 def group_delay(api_base, secret, group, url, timeout=DEFAULT_TIMEOUT):
@@ -175,6 +185,7 @@ def main():
 
     pool, pool_size = pick_pool(a.api, a.secret, a.pool)
     print(f"[rebalance] 候选池: {pool} ({pool_size} 节点), 待重组组: {len(groups)}, api={a.api}", flush=True)
+    gnames = group_names(a.api, a.secret)   # 组/内置的名字，从测速结果里剔除（只留真实节点）
 
     lines = text.splitlines(keepends=True)
     summary, failed = [], []
@@ -189,6 +200,7 @@ def main():
             print(f"[rebalance] {name}: 测速接口失败, 跳过", flush=True)
             failed.append(name)
             continue
+        d = {k: v for k, v in d.items() if k not in gnames}
         deltas = sorted((v, n) for n, v in d.items() if isinstance(v, (int, float)) and v > 0)
         top = [n for _, n in deltas[:a.top]]
         if not top:

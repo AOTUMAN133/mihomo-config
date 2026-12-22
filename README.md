@@ -194,7 +194,7 @@ python3 scripts/rebalance.py --only YouTube --api http://127.0.0.1:9090 --secret
 ```
 
 测速走的是 mihomo 的 `GET /group/<候选池组>/delay?url=<目标>`（内核自己并发测，~5s 测完一组），
-候选池默认 `♻️ 自动选择`（永远含全部节点），**不是**被 filter 缩到 10 个之后的服务组自己——
+候选池默认 `🚀 手动选择`（一个 Selector 组，永远含全部节点；不能用 URLTest 组——mihomo 对 URLTest 组的 `/group/.../delay` 会忽略 `url` 参数、只用它自己的 url），**不是**被 filter 缩到 10 个之后的服务组自己——
 所以第二天仍是在全部节点里重选，不会越选越少。
 写回并 `PUT /configs?force=true` 热重载。
 

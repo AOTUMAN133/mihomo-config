@@ -1314,7 +1314,7 @@ proxy-groups:
   - 饿饭CC云
 - name: 📢 谷歌FCM 自动
   type: url-test
-  url: https://mtalk.google.com/
+  url: https://fcm.googleapis.com/
   interval: 300
   timeout: 3000
   tolerance: 50
