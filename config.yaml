@@ -88,6 +88,16 @@ proxy-providers:
       udp: true
       # additional-prefix: "[D] "  # 打开后节点名带 [A] 前缀, 多机场时一眼看清来源
 
+  "CC":
+    type: file
+    path: ./proxy_provider/CC.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      timeout: 5000
+      lazy: true
+
   # ---- 可选: 自建 VPS 也当成一个 provider(取消注释并填 url) ----
   # "自建节点":
   #   type: http
@@ -208,6 +218,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - &UrlTest                          # 测速参数锚点: 改这一处, 所有 <<: *UrlTest 的组全生效
   name: ♻️ 自动选择
   type: url-test
@@ -219,6 +230,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
   lazy: true
   tolerance: 50                       # 延迟差 <50ms 不切换, 避免来回抖
   timeout: 2000                       # 死节点探测超时(默认5000ms) -> 每轮测速耗时砍掉一半以上
@@ -243,6 +255,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 
 - name: ⚖️ 负载均衡
   type: load-balance
@@ -258,6 +271,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 
 - name: 1️⃣ 鸡场
   <<: *UrlTest
@@ -303,6 +317,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🌐 社交媒体
   type: select
   proxies:
@@ -329,6 +344,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🚀 GitHub
   type: select
   proxies:
@@ -354,6 +370,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🤖 ChatGPT
   type: select
   proxies:
@@ -380,6 +397,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🤖 Copilot
   type: select
   proxies:
@@ -406,6 +424,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🤖 AI服务
   type: select
   proxies:
@@ -432,6 +451,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎶 TikTok
   type: select
   proxies:
@@ -458,6 +478,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 📹 YouTube
   type: select
   proxies:
@@ -484,6 +505,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎥 Netflix
   type: select
   proxies:
@@ -510,6 +532,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎥 DisneyPlus
   type: select
   proxies:
@@ -536,6 +559,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎥 HBO
   type: select
   proxies:
@@ -562,6 +586,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎥 PrimeVideo
   type: select
   proxies:
@@ -588,6 +613,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎥 AppleTV+
   type: select
   proxies:
@@ -614,6 +640,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎥 Emby
   type: select
   proxies:
@@ -640,6 +667,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎻 Spotify
   type: select
   proxies:
@@ -666,6 +694,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 📺 Bahamut
   type: select
   proxies:
@@ -679,6 +708,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🌎 国外媒体
   type: select
   proxies:
@@ -705,6 +735,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🛒 国外电商
   type: select
   proxies:
@@ -731,6 +762,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 📢 谷歌FCM
   type: select
   proxies:
@@ -756,6 +788,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇬 谷歌服务
   type: select
   proxies:
@@ -781,6 +814,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🍎 苹果服务
   type: select
   proxies:
@@ -846,6 +880,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎮 Steam
   type: select
   proxies:
@@ -872,6 +907,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🚀 测速工具
   type: select
   proxies:
@@ -898,6 +934,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🐟 漏网之鱼
   type: select
   proxies:
@@ -924,6 +961,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🔀 非标端口
   type: select
   proxies:
@@ -939,6 +977,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇺🇸 美国节点
   <<: *UrlTest
   filter: (?i)(🇺🇸|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|纽约|纽纽|亚特兰大|迈阿密|华盛顿|\bUS(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|United States|UnitedStates|UNITED STATES|USA|America|AMERICA|JFK|EWR|IAD|ATL|ORD|MIA|NYC|LAX|SFO|SEA|DFW|SJC)
@@ -948,6 +987,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇯🇵 日本节点
   <<: *UrlTest
   filter: (?i)(🇯🇵|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|(?<!尼|-)日|\bJP(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Japan|JAPAN|JPN|NRT|HND|KIX|TYO|OSA|关西|Kansai|KANSAI)
@@ -957,6 +997,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇸🇬 新加坡节点
   <<: *UrlTest
   filter: (?i)(🇸🇬|新加坡|坡|狮城|\bSG(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Singapore|SINGAPORE|SIN)
@@ -966,6 +1007,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇼🇸 台湾节点
   <<: *UrlTest
   filter: (?i)(🇹🇼|🇼🇸|台|新北|彰化|\bTW(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Taiwan|TAIWAN|TWN|TPE|ROC)
@@ -975,6 +1017,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇰🇷 韩国节点
   <<: *UrlTest
   filter: (?i)(🇰🇷|\bKR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Korea|KOREA|KOR|首尔|韩|韓|春川|Chuncheon|ICN)
@@ -984,6 +1027,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇨🇦 加拿大节点
   <<: *UrlTest
   filter: (?i)(🇨🇦|加拿大|\bCA(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Canada|CANADA|CAN|渥太华|温哥华|卡尔加里|蒙特利尔|Montreal|YVR|YYZ|YUL)
@@ -993,6 +1037,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇬🇧 英国节点
   <<: *UrlTest
   filter: (?i)(🇬🇧|英国|Britain|United Kingdom|UNITED KINGDOM|England|伦敦|曼彻斯特|Manchester|\bUK(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|GBR|LHR|MAN)
@@ -1002,6 +1047,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇫🇷 法国节点
   <<: *UrlTest
   filter: (?i)(🇫🇷|法国|\bFR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|France|FRANCE|FRA|巴黎|马赛|Marseille|CDG|MRS)
@@ -1011,6 +1057,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇩🇪 德国节点
   <<: *UrlTest
   filter: (?i)(🇩🇪|德国|Germany|GERMANY|\bDE(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|DEU|柏林|法兰克福|慕尼黑|Munich|MUC)
@@ -1020,6 +1067,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇳🇱 荷兰节点
   <<: *UrlTest
   filter: (?i)(🇳🇱|荷兰|Netherlands|NETHERLANDS|\bNL(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|NLD|阿姆斯特丹|AMS)
@@ -1029,6 +1077,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇹🇷 土耳其节点
   <<: *UrlTest
   filter: (?i)(🇹🇷|土耳其|Turkey|TURKEY|Türkiye|\bTR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|TUR|IST|ANK)
@@ -1038,6 +1087,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🌐 其他地区
   <<: *UrlTest
   filter: ^(?!.*(港|\bHK(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|hk|Hong Kong|HongKong|hongkong|HONG KONG|HONGKONG|深港|HKG|🇭🇰|九龙|Kowloon|新界|沙田|荃湾|葵涌|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|纽约|纽纽|亚特兰大|迈阿密|华盛顿|\bUS(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|United States|UnitedStates|UNITED STATES|USA|America|AMERICA|JFK|EWR|IAD|ATL|ORD|MIA|NYC|LAX|SFO|SEA|DFW|SJC|🇺🇸|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|(?<!尼|-)日|\bJP(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Japan|JAPAN|JPN|NRT|HND|KIX|TYO|OSA|🇯🇵|关西|Kansai|KANSAI|新加坡|坡|狮城|\bSG(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Singapore|SINGAPORE|SIN|🇸🇬|台|新北|彰化|\bTW(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Taiwan|TAIWAN|TWN|TPE|ROC|🇹🇼|\bKR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Korea|KOREA|KOR|首尔|韩|韓|春川|Chuncheon|ICN|🇰🇷|加拿大|\bCA(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Canada|CANADA|CAN|渥太华|温哥华|卡尔加里|蒙特利尔|Montreal|YVR|YYZ|YUL|🇨🇦|英国|Britain|United Kingdom|UNITED KINGDOM|England|伦敦|曼彻斯特|Manchester|\bUK(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|GBR|LHR|MAN|🇬🇧|法国|\bFR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|France|FRANCE|FRA|巴黎|马赛|Marseille|CDG|MRS|🇫🇷|德国|Germany|GERMANY|\bDE(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|DEU|柏林|法兰克福|慕尼黑|Munich|MUC|🇩🇪|荷兰|Netherlands|NETHERLANDS|\bNL(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|NLD|阿姆斯特丹|AMS|🇳🇱|土耳其|Turkey|TURKEY|Türkiye|\bTR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|TUR|IST|ANK|🇹🇷|DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|GB)).*$
@@ -1047,6 +1097,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎯 全球直连
   type: select
   url: http://www.gstatic.com/generate_204
@@ -1073,6 +1124,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🌐 社交媒体 自动
   type: url-test
   url: https://x.com/
@@ -1087,6 +1139,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🚀 GitHub 自动
   type: url-test
   url: https://github.com/
@@ -1101,6 +1154,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🤖 ChatGPT 自动
   type: url-test
   url: https://chatgpt.com/
@@ -1115,6 +1169,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🤖 Copilot 自动
   type: url-test
   url: https://copilot.microsoft.com/
@@ -1129,6 +1184,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🤖 AI服务 自动
   type: url-test
   url: https://api.openai.com/v1/models
@@ -1143,6 +1199,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎶 TikTok 自动
   type: url-test
   url: https://www.tiktok.com/
@@ -1157,6 +1214,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 📹 YouTube 自动
   type: url-test
   url: https://www.youtube.com/generate_204
@@ -1172,6 +1230,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎥 Netflix 自动
   type: url-test
   url: https://www.netflix.com/
@@ -1186,6 +1245,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎥 DisneyPlus 自动
   type: url-test
   url: https://www.disneyplus.com/
@@ -1200,6 +1260,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎥 HBO 自动
   type: url-test
   url: https://www.max.com/
@@ -1214,6 +1275,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎥 PrimeVideo 自动
   type: url-test
   url: https://www.primevideo.com/
@@ -1228,6 +1290,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎥 AppleTV+ 自动
   type: url-test
   url: https://tv.apple.com/
@@ -1242,6 +1305,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎥 Emby 自动
   type: url-test
   url: https://emby.media/
@@ -1256,6 +1320,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎻 Spotify 自动
   type: url-test
   url: https://open.spotify.com/
@@ -1270,6 +1335,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 📺 Bahamut 自动
   type: url-test
   url: https://ani.gamer.com.tw/
@@ -1284,6 +1350,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🌎 国外媒体 自动
   type: url-test
   url: https://www.bbc.com/
@@ -1298,6 +1365,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🛒 国外电商 自动
   type: url-test
   url: https://www.amazon.com/
@@ -1312,6 +1380,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 📢 谷歌FCM 自动
   type: url-test
   url: https://fcm.googleapis.com/
@@ -1326,6 +1395,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🇬 谷歌服务 自动
   type: url-test
   url: https://www.google.com/generate_204
@@ -1341,6 +1411,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🍎 苹果服务 自动
   type: url-test
   url: https://www.apple.com/
@@ -1355,6 +1426,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: Ⓜ️ 微软服务 自动
   type: url-test
   url: https://www.microsoft.com/
@@ -1369,6 +1441,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎮 游戏平台 自动
   type: url-test
   url: https://www.epicgames.com/
@@ -1383,6 +1456,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🎮 Steam 自动
   type: url-test
   url: https://store.steampowered.com/
@@ -1397,6 +1471,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🚀 测速工具 自动
   type: url-test
   url: https://www.speedtest.net/
@@ -1411,6 +1486,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🐟 漏网之鱼 自动
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -1426,6 +1502,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 - name: 🔀 非标端口 自动
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -1441,6 +1518,7 @@ proxy-groups:
   - 快喵喵
   - 早安云
   - 饿饭CC云
+  - CC
 rules:
 - IP-CIDR,64.83.41.32/32,♻️ 自动选择
 - DOMAIN-SUFFIX,520533.xyz,🎯 全球直连
